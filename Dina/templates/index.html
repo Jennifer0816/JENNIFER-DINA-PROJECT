@@ -1,0 +1,139 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student grade management system </title>
+    <!-- 按要求引入外部CSS -->
+    <style>
+        /* 全局样式 */
+body {
+    background-color: #FFE6EF;
+    font-family: "Microsoft Yahei", sans-serif;
+    margin: 0;
+    padding: 30px;
+    line-height: 1.8;
+}
+
+/* 标题样式 */
+h1, h2 {
+    color: #d63384;
+    text-align: center;
+}
+
+/* 容器布局 */
+.container {
+    max-width: 700px;
+    margin: 0 auto;
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px #ccc;
+}
+
+/* 表单样式 */
+form {
+    margin-top: 20px;
+}
+
+.form-item {
+    margin: 15px 0;
+}
+
+label {
+    font-size: 16px;
+    color: #333;
+    display: inline-block;
+    width: 120px;
+}
+
+input, select {
+    padding: 8px;
+    width: 280px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+/* 按钮样式 + 悬停效果 */
+button {
+    background-color: #d63384;
+    color: white;
+    border: none;
+    padding: 10px 25px;
+    font-size: 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+button:hover {
+    background-color: #b02a6c;
+    transition: 0.3s;
+}
+
+/* 结果展示区域 */
+.result-box {
+    background: #111111;
+    color: #50fa7b;
+    padding: 20px;
+    border-radius: 10px;
+    margin-top: 20px;
+    min-height: 120px;
+    font-size: 15px;
+}
+
+/* 跳转链接 */
+a {
+    display: inline-block;
+    margin-top: 20px;
+    color: #d63384;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+</style>
+
+</head>
+
+<body>
+    <h1>Student grade management</h1>
+    <div class="container">
+        <h2>功能操作面板</h2>
+
+        <!-- HTML表单，使用POST提交数据 -->
+        <form action="/process" method="POST">
+            <div class="form-item">
+                <label>Chose your option：</label>
+                <select name="function" required>
+                    <option value="">Select </option>
+                    <option value="add_student">1. Add student</option>
+                    <option value="add_score">2. Input grades</option>
+                    <option value="show_all">3. Check all student account</option>
+                    <option value="stu_stat">4.Student academic performance statistics</option>
+                    <option value="class_avg">5. check average point</option>
+                    <option value="del_student">6. Delet student</option>
+                </select>
+            </div>
+
+            <div class="form-item">
+                <label>student name：</label>
+                <input type="text" name="student_name" placeholder="Please input student name">
+            </div>
+
+            <div class="form-item">
+                <label>test grade：</label>
+                <input type="text" name="score" placeholder="Only fill for adding grade">
+            </div>
+
+            <div>
+                <button type="submit">Run</button>
+            </div>
+        </form>
+    </div>
+</body>
+</html>
+
